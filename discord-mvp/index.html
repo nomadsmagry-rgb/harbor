@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbor</title>
+  <meta name="description" content="Harbor — live servers, channels, DMs, and friends. A Discord-style chat you host yourself." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css?v=4" />
+</head>
+<body>
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="splash-mark" aria-hidden="true"></div>
+    <p class="splash-title">Harbor</p>
+    <p class="splash-sub" id="splash-sub">Connecting…</p>
+  </div>
+
+  <div id="gate" class="gate" hidden>
+    <form id="gate-form" class="gate-card">
+      <div class="gate-mark" aria-hidden="true"></div>
+      <h1>Create your account</h1>
+      <p>Pick a display name and a unique username. That’s how friends add you.</p>
+      <label for="gate-name">Display name</label>
+      <input id="gate-name" name="name" maxlength="32" minlength="2" autocomplete="nickname" placeholder="What should people call you?" required />
+      <label for="gate-tag">Username</label>
+      <input id="gate-tag" name="tag" maxlength="20" minlength="2" autocomplete="username" placeholder="lowercase, no spaces" required />
+      <button type="submit" class="btn primary gate-go">Enter Harbor</button>
+      <p class="gate-note" id="gate-note">No password. Your account lives with this Harbor server.</p>
+    </form>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <aside class="server-rail" aria-label="Servers">
+      <button class="server-btn home-btn" id="home-btn" data-tooltip="Direct Messages" aria-label="Direct Messages">
+        <span class="pill"></span>
+        <span class="server-icon home-icon" aria-hidden="true"></span>
+      </button>
+      <div class="rail-divider"></div>
+      <div id="server-list" class="server-list"></div>
+      <button class="server-btn add-btn" id="add-server-btn" data-tooltip="Add a Server" aria-label="Add a Server">
+        <span class="server-icon add-icon">+</span>
+      </button>
+      <button class="server-btn explore-btn" id="explore-btn" data-tooltip="Explore Public Servers" aria-label="Explore">
+        <span class="server-icon explore-icon" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <aside class="sidebar" id="sidebar" aria-label="Channels">
+      <header class="sidebar-head" id="sidebar-head"></header>
+      <div class="sidebar-scroll" id="sidebar-scroll"></div>
+      <div class="voice-bar" id="voice-bar" hidden></div>
+      <footer class="user-panel" id="user-panel"></footer>
+    </aside>
+
+    <main class="stage" id="stage">
+      <header class="chat-head" id="chat-head"></header>
+      <div class="stage-body" id="stage-body"></div>
+    </main>
+
+    <aside class="members" id="members" aria-label="Members"></aside>
+  </div>
+
+  <div class="mobile-scrim" id="mobile-scrim" hidden></div>
+  <div class="modal-root" id="modal-root" hidden></div>
+  <div class="popover" id="popover" hidden></div>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="ctx-menu" id="ctx-menu" hidden></div>
+
+  <script src="js/net.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>
